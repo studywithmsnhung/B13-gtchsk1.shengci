@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🌸 Bài 13 – Học Chữ Hán (có Bút Thuận)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+  <style>
+    :root{--card-bg:#fff9fb;--text:#5a3e6b;--pink:#ffb3c6;--mint:#b5ead7;--lavender:#d4b8f0;--peach:#ffd6a5;--sky:#a8d8f0;--lemon:#fff4b8}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#ffe4f0 0%,#eadbff 45%,#d9f3ff 100%);color:var(--text);padding:24px}
+    .wrap{max-width:1800px;margin:0 auto}
+    header{text-align:center;margin-bottom:28px}
+    header h1{font-size:2.2rem;color:#b05fa0;text-shadow:2px 2px 0 #ffd0ec;margin-bottom:6px}
+    header p{color:#9160ac;font-size:1rem}
+    .stack{display:flex;flex-direction:column;gap:22px}
+    .card{background:var(--card-bg);border:2px solid #f1d6f6;border-radius:28px;box-shadow:0 8px 24px rgba(176,120,190,.13);padding:22px;position:relative;overflow:hidden}
+    .card::before{content:'';position:absolute;right:-30px;top:-28px;width:120px;height:120px;border-radius:50%;opacity:.18}
+    .card:nth-child(1)::before{background:var(--pink)}.card:nth-child(2)::before{background:var(--mint)}.card:nth-child(3)::before{background:var(--lavender)}.card:nth-child(4)::before{background:var(--peach)}.card:nth-child(5)::before{background:var(--sky)}.card:nth-child(6)::before{background:var(--lemon)}.card:nth-child(7)::before{background:var(--pink)}.card:nth-child(8)::before{background:var(--mint)}.card:nth-child(9)::before{background:var(--lavender)}.card:nth-child(10)::before{background:var(--peach)}.card:nth-child(11)::before{background:var(--sky)}.card:nth-child(12)::before{background:var(--lemon)}.card:nth-child(13)::before{background:var(--pink)}.card:nth-child(14)::before{background:var(--mint)}.card:nth-child(15)::before{background:var(--lavender)}.card:nth-child(16)::before{background:var(--peach)}.card:nth-child(17)::before{background:var(--sky)}.card:nth-child(18)::before{background:var(--lemon)}.card:nth-child(19)::before{background:var(--pink)}
+    .row{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+    .left{border-right:2px dashed #efd3fb;padding-right:18px;display:flex;flex-direction:column;gap:10px}
+    .left-top{display:flex;gap:16px;align-items:flex-start}
+    .hanzi-info{flex:1}
+    .hanzi-static{font-size:4.5rem;line-height:1;font-weight:800;color:#8e3b91;text-shadow:2px 2px 0 #ffd2f1;margin-bottom:8px}
+    .wide .hanzi-static{font-size:2.8rem}
+    .title{font-size:1.08rem;font-weight:800;color:#a34fa1;margin-bottom:4px}
+    .pinyin{font-size:1.18rem;font-weight:800;color:#c15abb;margin-bottom:4px}
+    .meaning{color:#875e98;font-size:.88rem;line-height:1.6}
+    .stroke-box{background:#f8f0ff;border:2px solid #e5c8f8;border-radius:18px;padding:10px;text-align:center;min-width:140px}
+    .stroke-box-title{font-size:.72rem;font-weight:800;color:#a760c4;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+    .writer-wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+    .writer-single{text-align:center}
+    .writer-char-label{font-size:.7rem;color:#c07de0;font-weight:700;margin-top:3px}
+    .stroke-btn{margin-top:7px;background:linear-gradient(135deg,#e8b4ff,#c07de0);color:#fff;border:none;border-radius:999px;padding:4px 14px;font-size:.75rem;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:opacity .2s}
+    .stroke-btn:hover{opacity:.85}
+    .lienhe{background:#f5e0ff;border-radius:12px;padding:8px 12px;font-size:.85rem;color:#7e3898;font-weight:700;line-height:1.7}
+    .lienhe span{font-size:1rem}
+    .right{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .panel{border-radius:20px;padding:14px 14px 12px}
+    .panel h3{font-size:.8rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;font-weight:800}
+    .panel p{font-size:.9rem;line-height:1.65}
+    .radical{background:#ffe2ee}.radical h3{color:#c44e7f}
+    .lucthu{background:#e5f8df}.lucthu h3{color:#46824b}
+    .pinyinbox{background:#e2e7ff}.pinyinbox h3{color:#4962c5}
+    .history{background:#fff0d9}.history h3{color:#b56f22}
+    .tag{display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.7);font-size:.78rem;font-weight:800;margin-bottom:6px;color:#7a4b90}
+    table{width:100%;border-collapse:collapse;font-size:.78rem}
+    th,td{padding:6px;border-bottom:1px solid rgba(140,110,90,.12);text-align:left;vertical-align:top}
+    th{font-weight:800;color:#9b642c}
+    tr:last-child td{border-bottom:none}
+    .script{font-size:1.25rem;font-weight:800;color:#8f4292}
+    footer{text-align:center;margin-top:28px;color:#a578b4;font-size:.86rem}
+    @media(max-width:1300px){.right{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:900px){.row{grid-template-columns:1fr}.left{border-right:none;border-bottom:2px dashed #efd3fb;padding-right:0;padding-bottom:14px}.left-top{flex-direction:column}.right{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>🌸 Bài 13 – Gọi điện &amp; Sở thích (có Bút Thuận) 🌸</h1>
+  <p>喂 · 也 · 学习 · 上午 · 睡觉 · 电视 · 喜欢 · 给 · 打 · 电话 · 打电话 · 吧</p>
+  <p style="margin-top:6px;font-size:.85rem;color:#b080c8">💡 Nhấn nút <strong>▶ Xem bút thuận</strong> để xem animation viết chữ từng nét</p>
+</header>
+<div class="stack">
+
+<!-- 喂 -->
+<section class="card"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">喂</div>
+      <div class="title">A-lô! Này!</div>
+      <div class="pinyin">wèi</div>
+      <div class="meaning">Nghĩa: a-lô (bắt máy điện thoại); gọi chú ý. Âm Hán Việt: <em>Vị</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-喂"></div><div class="writer-char-label">喂</div></div></div>
+      <button class="stroke-btn" onclick="anim('喂')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>喂，你好！</span> — A-lô, xin chào!<br/><span>喂，请问…</span> — A-lô, xin hỏi…</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">口 Bộ khẩu</span> Bộ 口 (miệng) ở bên trái chỉ đây là âm thanh phát ra từ miệng. Phần phải là 畏 (sợ hãi) làm biểu âm.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Hình thanh</span> 口 biểu nghĩa (tiếng miệng) + 畏 biểu âm (wèi). Dùng đặc biệt trong ngữ cảnh giao tiếp qua điện thoại.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>wèi</strong>, thanh 4. Âm Hán Việt: <em>Vị</em>. Từ ghép: 喂食 (cho ăn). Khi dùng bắt điện thoại thường đọc nhẹ thanh.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Phồn thể</td><td class="script">餵</td><td>Bộ 食 (thức ăn)</td></tr><tr><td>Giản thể</td><td class="script">喂</td><td>Đổi sang bộ 口</td></tr></table></div>
+</div></div></section>
+
+<!-- 也 -->
+<section class="card"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">也</div>
+      <div class="title">Cũng, cũng vậy</div>
+      <div class="pinyin">yě</div>
+      <div class="meaning">Nghĩa: cũng, cũng vậy. Âm Hán Việt: <em>Dã</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-也"></div><div class="writer-char-label">也</div></div></div>
+      <button class="stroke-btn" onclick="anim('也')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>我也是。</span> — Tôi cũng vậy.<br/><span>也可以</span> — cũng được</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">乙 Bộ ất</span> Chữ 也 là bộ thủ độc lập thứ 5 trong hệ thống phân loại. Ban đầu mô phỏng hình con rắn hoặc vật dài uốn khúc.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Giả tá</span> Gốc là chữ tượng hình (hình vật uốn khúc). Về sau mượn âm hoàn toàn làm phó từ "cũng" trong văn ngôn và bạch thoại.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>yě</strong>, thanh 3. Âm Hán Việt: <em>Dã</em>. Vị trí: đứng trước động từ hoặc tính từ. Ví dụ: 我也喜欢 — tôi cũng thích.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Giáp cốt</td><td class="script">也</td><td>Hình vật uốn cong</td></tr><tr><td>Khải/Giản</td><td class="script">也</td><td>Phồn = Giản</td></tr></table></div>
+</div></div></section>
+
+<!-- 学习 -->
+<section class="card wide"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">学习</div>
+      <div class="title">Học, học tập</div>
+      <div class="pinyin">xuéxí</div>
+      <div class="meaning">Nghĩa: học tập, nghiên cứu. Âm Hán Việt: <em>Học tập</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap">
+        <div class="writer-single"><div id="w-学"></div><div class="writer-char-label">学</div></div>
+        <div class="writer-single"><div id="w-习"></div><div class="writer-char-label">习</div></div>
+      </div>
+      <button class="stroke-btn" onclick="anim('学','习')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>学中文</span> — học tiếng Trung<br/><span>学生</span> — học sinh · <span>学校</span> — trường học</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><strong>学</strong>: bộ 子 (tử) — đứa trẻ học hỏi dưới mái nhà. <strong>习</strong>: bộ 羽 (vũ) — chim tập vỗ cánh, tượng trưng cho luyện tập.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">学 — Hội ý</span> Mái nhà + hai tay + tử = học dưới sự dạy dỗ. <span class="tag">习 — Tượng hình</span> Chim con tập bay = luyện tập.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>xué</strong> thanh 2, <strong>xí</strong> thanh 2. Phân biệt: 学 (lĩnh hội kiến thức) + 习 (thực hành lặp đi lặp lại). Cả hai hợp lại = học tập đầy đủ.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Chữ</th><th>Phồn thể</th><th>Giản thể</th></tr><tr><td>学</td><td class="script">學</td><td class="script">学</td></tr><tr><td>习</td><td class="script">習</td><td class="script">习</td></tr></table></div>
+</div></div></section>
+
+<!-- 上午 -->
+<section class="card wide"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">上午</div>
+      <div class="title">Buổi sáng</div>
+      <div class="pinyin">shàngwǔ</div>
+      <div class="meaning">Nghĩa: buổi sáng (từ sáng đến trưa). Âm Hán Việt: <em>Thượng ngọ</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap">
+        <div class="writer-single"><div id="w-上"></div><div class="writer-char-label">上</div></div>
+        <div class="writer-single"><div id="w-午"></div><div class="writer-char-label">午</div></div>
+      </div>
+      <button class="stroke-btn" onclick="anim('上','午')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>上午好！</span> — Chào buổi sáng!<br/><span>下午</span> — buổi chiều · <span>中午</span> — buổi trưa</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><strong>上</strong>: bộ thủ 一 — nét chỉ hướng trên. <strong>午</strong>: bộ 十 (thập) — hình cọc/que chỉ giờ ngọ (12h trưa).</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">上 — Chỉ sự</span> Nét ngắn trên nét dài = trên, phía trên. <span class="tag">午 — Tượng hình</span> Hình cái chày hoặc gậy chỉ giờ ngọ.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>shàng</strong> thanh 4, <strong>wǔ</strong> thanh 3. Phân biệt thời gian: 上午 (sáng) · 中午 (trưa) · 下午 (chiều) · 晚上 (tối).</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Chữ</th><th>Phồn thể</th><th>Giản thể</th></tr><tr><td>上</td><td class="script">上</td><td class="script">上</td></tr><tr><td>午</td><td class="script">午</td><td class="script">午</td></tr></table></div>
+</div></div></section>
+
+<!-- 睡 -->
+<section class="card"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">睡</div>
+      <div class="title">Ngủ</div>
+      <div class="pinyin">shuì</div>
+      <div class="meaning">Nghĩa: ngủ, buồn ngủ. Âm Hán Việt: <em>Thuỵ</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-睡"></div><div class="writer-char-label">睡</div></div></div>
+      <button class="stroke-btn" onclick="anim('睡')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>睡觉</span> — đi ngủ<br/><span>睡不着</span> — không ngủ được</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">目 Bộ mục</span> Bộ 目 (mắt) ở bên trái chỉ trạng thái của đôi mắt. Phần phải là 垂 (rủ xuống) làm biểu âm và biểu nghĩa.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Hình thanh</span> 目 (mắt) + 垂 (rủ/cụp xuống) → mắt rủ xuống = buồn ngủ, ngủ. Vừa biểu nghĩa vừa biểu âm.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>shuì</strong>, thanh 4. Âm Hán Việt: <em>Thuỵ</em>. Thường dùng kết hợp: 睡觉 (đi ngủ), 睡着 (ngủ được), 午睡 (ngủ trưa).</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Phồn thể</td><td class="script">睡</td><td>Phồn = Giản</td></tr><tr><td>Giản thể</td><td class="script">睡</td><td>Không thay đổi</td></tr></table></div>
+</div></div></section>
+
+<!-- 睡觉 -->
+<section class="card wide"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">睡觉</div>
+      <div class="title">Đi ngủ</div>
+      <div class="pinyin">shuìjiào</div>
+      <div class="meaning">Nghĩa: đi ngủ, ngủ giấc. Âm Hán Việt: <em>Thuỵ giác</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap">
+        <div class="writer-single"><div id="w-睡2"></div><div class="writer-char-label">睡</div></div>
+        <div class="writer-single"><div id="w-觉"></div><div class="writer-char-label">觉</div></div>
+      </div>
+      <button class="stroke-btn" onclick="anim('睡2','觉')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>你几点睡觉？</span> — Bạn ngủ mấy giờ?<br/><span>早点睡觉</span> — đi ngủ sớm đi</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><strong>睡</strong>: bộ 目 (mắt rủ xuống). <strong>觉</strong>: bộ 见 (kiến/nhìn thấy) — cảm giác, nhận thức. Phồn thể 覺 có bộ 見.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">睡 — Hình thanh</span> Mắt + rủ xuống. <span class="tag">觉 — Hình thanh</span> Phồn thể 覺: nhận thức + nhìn = giác quan. Ghép lại = ngủ giấc đêm.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>shuì</strong> thanh 4, <strong>jiào</strong> thanh 4. Phân biệt: 睡觉 (đi ngủ cả giấc) ≠ 睡着 shuìzháo (ngủ được/đã ngủ thiếp).</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Chữ</th><th>Phồn thể</th><th>Giản thể</th></tr><tr><td>睡</td><td class="script">睡</td><td class="script">睡</td></tr><tr><td>觉</td><td class="script">覺</td><td class="script">觉</td></tr></table></div>
+</div></div></section>
+
+<!-- 电 -->
+<section class="card"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">电</div>
+      <div class="title">Điện</div>
+      <div class="pinyin">diàn</div>
+      <div class="meaning">Nghĩa: điện, điện tử. Âm Hán Việt: <em>Điện</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-电"></div><div class="writer-char-label">电</div></div></div>
+      <button class="stroke-btn" onclick="anim('电')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>电视</span> — tivi · <span>电话</span> — điện thoại<br/><span>电脑</span> — máy tính</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">雨 Bộ vũ</span> Phồn thể 電 có bộ 雨 (mưa) ở trên — sét đánh từ mưa bão. Giản thể 电 đơn giản hóa mạnh.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Hội ý (phồn)</span> Phồn thể 電: mưa 雨 + tia sét = sét. Ý niệm: điện là tia sét. Giản thể giữ lại nét uốn biểu tượng tia chớp.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>diàn</strong>, thanh 4. Âm Hán Việt: <em>Điện</em>. Bộ tố quan trọng: 电视, 电话, 电脑, 电影, 电子.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Phồn thể</td><td class="script">電</td><td>Bộ 雨 + tia sét</td></tr><tr><td>Giản thể</td><td class="script">电</td><td>Giản hóa mạnh</td></tr></table></div>
+</div></div></section>
+
+<!-- 视 -->
+<section class="card"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">视</div>
+      <div class="title">Nhìn, xem</div>
+      <div class="pinyin">shì</div>
+      <div class="meaning">Nghĩa: nhìn, xem, coi. Âm Hán Việt: <em>Thị</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-视"></div><div class="writer-char-label">视</div></div></div>
+      <button class="stroke-btn" onclick="anim('视')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>电视</span> — tivi<br/><span>视频</span> — video · <span>重视</span> — coi trọng</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">见 Bộ kiến</span> Bộ 见 (nhìn thấy) ở bên phải. Phần trái là 礻(示) biểu nghĩa thần linh/cúng tế. Phồn thể 視 dùng bộ 見.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Hình thanh</span> 示/礻 (biểu nghĩa: thần thánh, trang trọng) + 见 (biểu âm và nghĩa: nhìn) → nhìn một cách chú tâm.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>shì</strong>, thanh 4. Âm Hán Việt: <em>Thị</em>. Từ ghép: 电视 (tivi), 视频 (video), 视角 (góc nhìn), 近视 (cận thị).</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Phồn thể</td><td class="script">視</td><td>Bộ 見</td></tr><tr><td>Giản thể</td><td class="script">视</td><td>Bộ 见</td></tr></table></div>
+</div></div></section>
+
+<!-- 电视 -->
+<section class="card wide"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">电视</div>
+      <div class="title">Tivi, truyền hình</div>
+      <div class="pinyin">diànshì</div>
+      <div class="meaning">Nghĩa: tivi, truyền hình. Âm Hán Việt: <em>Điện thị</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap">
+        <div class="writer-single"><div id="w-电2"></div><div class="writer-char-label">电</div></div>
+        <div class="writer-single"><div id="w-视2"></div><div class="writer-char-label">视</div></div>
+      </div>
+      <button class="stroke-btn" onclick="anim('电2','视2')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>看电视</span> — xem tivi<br/><span>电视剧</span> — phim truyền hình · <span>电视台</span> — đài truyền hình</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><strong>电</strong>: điện (phồn 電 = mưa + sét). <strong>视</strong>: nhìn, xem (phồn 視 = bộ 見). Ghép = xem bằng điện = truyền hình.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Từ ghép hiện đại</span> 电 (điện) + 视 (nhìn/xem) = điện thị. Từ được đặt ra thời hiện đại để dịch từ "television".</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>diàn</strong> thanh 4, <strong>shì</strong> thanh 4. Mẫu câu: 你喜欢看电视吗？— Bạn có thích xem tivi không?</p></div>
+  <div class="panel history"><h3>📜 So sánh từ ghép 电</h3><table><tr><th>Từ</th><th>Nghĩa</th></tr><tr><td class="script">电视</td><td>Tivi</td></tr><tr><td class="script">电话</td><td>Điện thoại</td></tr><tr><td class="script">电脑</td><td>Máy tính</td></tr></table></div>
+</div></div></section>
+
+<!-- 喜 -->
+<section class="card"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">喜</div>
+      <div class="title">Vui mừng, thích</div>
+      <div class="pinyin">xǐ</div>
+      <div class="meaning">Nghĩa: vui mừng, hoan hỉ. Âm Hán Việt: <em>Hỉ</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-喜"></div><div class="writer-char-label">喜</div></div></div>
+      <button class="stroke-btn" onclick="anim('喜')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>喜欢</span> — thích<br/><span>喜事</span> — việc vui · <span>双喜</span> — song hỉ</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">口 Bộ khẩu</span> Phần dưới là 口 (miệng). Phần trên là 壴 (cái trống lớn). Miệng hát ca bên trống = vui mừng.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Hội ý</span> Cái trống 壴 + miệng hát 口 = âm thanh vui mừng, lễ hội. Hình ảnh tiếng trống và tiếng hát kết hợp biểu đạt niềm vui.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>xǐ</strong>, thanh 3. Âm Hán Việt: <em>Hỉ</em>. Từ ghép: 喜欢 (thích), 喜事 (việc vui), 恭喜 (chúc mừng), 双喜 (song hỉ).</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Giáp cốt</td><td class="script">喜</td><td>Hình trống + miệng</td></tr><tr><td>Khải/Giản</td><td class="script">喜</td><td>Phồn = Giản</td></tr></table></div>
+</div></div></section>
+
+<!-- 欢 -->
+<section class="card"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">欢</div>
+      <div class="title">Vui vẻ, hoan hỉ</div>
+      <div class="pinyin">huān</div>
+      <div class="meaning">Nghĩa: vui vẻ, hoan nghênh. Âm Hán Việt: <em>Hoan</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-欢"></div><div class="writer-char-label">欢</div></div></div>
+      <button class="stroke-btn" onclick="anim('欢')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>喜欢</span> — thích<br/><span>欢迎</span> — chào mừng · <span>欢乐</span> — vui vẻ</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">欠 Bộ khiếm</span> Bộ 欠 (há miệng thở/ngáp) ở bên phải chỉ hành động của miệng. Phần trái là 又 (tay) biểu âm. Phồn thể 歡 phức tạp hơn.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Hình thanh</span> Phồn thể 歡: biểu âm + bộ 欠 (há miệng vui). Giản thể 欢 giản lược mạnh, giữ bộ 欠.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>huān</strong>, thanh 1. Âm Hán Việt: <em>Hoan</em>. Từ ghép: 喜欢 (thích), 欢迎 (chào đón), 欢乐 (vui vẻ), 欢笑 (cười vui).</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Phồn thể</td><td class="script">歡</td><td>Cấu trúc phức</td></tr><tr><td>Giản thể</td><td class="script">欢</td><td>Giản hóa mạnh</td></tr></table></div>
+</div></div></section>
+
+<!-- 喜欢 -->
+<section class="card wide"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">喜欢</div>
+      <div class="title">Thích, yêu thích</div>
+      <div class="pinyin">xǐhuān</div>
+      <div class="meaning">Nghĩa: thích, yêu thích. Âm Hán Việt: <em>Hỉ hoan</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap">
+        <div class="writer-single"><div id="w-喜2"></div><div class="writer-char-label">喜</div></div>
+        <div class="writer-single"><div id="w-欢2"></div><div class="writer-char-label">欢</div></div>
+      </div>
+      <button class="stroke-btn" onclick="anim('喜2','欢2')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>你喜欢什么？</span> — Bạn thích gì?<br/><span>不喜欢</span> — không thích · <span>很喜欢</span> — rất thích</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><strong>喜</strong>: trống + miệng = vui mừng. <strong>欢</strong>: há miệng vui = hoan hỉ. Cả hai cùng chỉ cảm xúc tích cực, ghép lại = thích.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Từ ghép đồng nghĩa</span> 喜 (niềm vui từ trong lòng) + 欢 (biểu hiện vui ra ngoài) = trạng thái thích, ưa thích một điều gì.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>xǐ</strong> thanh 3, <strong>huān</strong> thanh 1 (nói nhanh thường nhẹ hóa). Mẫu: 我喜欢看电视 — Tôi thích xem tivi.</p></div>
+  <div class="panel history"><h3>📜 Mức độ yêu thích</h3><table><tr><th>Biểu đạt</th><th>Mức độ</th></tr><tr><td class="script">有点喜欢</td><td>Hơi thích</td></tr><tr><td class="script">喜欢</td><td>Thích</td></tr><tr><td class="script">很喜欢</td><td>Rất thích</td></tr><tr><td class="script">爱</td><td>Yêu/mê</td></tr></table></div>
+</div></div></section>
+
+<!-- 给 -->
+<section class="card"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">给</div>
+      <div class="title">Cho, tặng, vì</div>
+      <div class="pinyin">gěi</div>
+      <div class="meaning">Nghĩa: cho, tặng; dùng như giới từ "cho/vì". Âm Hán Việt: <em>Cấp</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-给"></div><div class="writer-char-label">给</div></div></div>
+      <button class="stroke-btn" onclick="anim('给')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>给你</span> — cho bạn<br/><span>给我打电话</span> — gọi điện cho tôi</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">纟Bộ mịch</span> Bộ 纟(糸) chỉ sợi chỉ, vải — vật dùng để trao tặng. Phần phải là 合 biểu âm. Phồn thể 給 giữ nguyên bộ 糸.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Hình thanh</span> 糸/纟 (sợi/vải = của cải trao tặng) + 合 (biểu âm) = cấp cho, trao cho. Ý niệm cho đi vật có giá trị.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>gěi</strong>, thanh 3. Âm Hán Việt: <em>Cấp</em>. Hai cách dùng: (1) động từ 给我 (cho tôi); (2) giới từ 给他打电话 (gọi điện cho anh ấy).</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Phồn thể</td><td class="script">給</td><td>Bộ 糸 đầy đủ</td></tr><tr><td>Giản thể</td><td class="script">给</td><td>Bộ 纟 giản hóa</td></tr></table></div>
+</div></div></section>
+
+<!-- 打 -->
+<section class="card"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">打</div>
+      <div class="title">Đánh, gọi (điện)</div>
+      <div class="pinyin">dǎ</div>
+      <div class="meaning">Nghĩa: đánh, thực hiện hành động; gọi (điện thoại). Âm Hán Việt: <em>Đả</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-打"></div><div class="writer-char-label">打</div></div></div>
+      <button class="stroke-btn" onclick="anim('打')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>打电话</span> — gọi điện<br/><span>打球</span> — đánh bóng · <span>打开</span> — mở ra</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">扌Bộ thủ</span> Bộ 扌(手 — bàn tay) ở bên trái chỉ hành động của tay. Phần phải là 丁 biểu âm. Chữ rất đơn giản, chỉ có 5 nét.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Hình thanh</span> 扌(tay) + 丁 (biểu âm dǐng→dǎ) = dùng tay tác động. Từ nghĩa gốc "đánh" mở rộng ra nhiều hành động dùng tay.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>dǎ</strong>, thanh 3. Âm Hán Việt: <em>Đả</em>. Nhiều nghĩa: 打电话 (gọi điện), 打球 (đánh bóng), 打开 (mở), 打算 (dự định).</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Phồn thể</td><td class="script">打</td><td>Phồn = Giản</td></tr><tr><td>Giản thể</td><td class="script">打</td><td>Không thay đổi</td></tr></table></div>
+</div></div></section>
+
+<!-- 话 -->
+<section class="card"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">话</div>
+      <div class="title">Lời nói, câu chuyện</div>
+      <div class="pinyin">huà</div>
+      <div class="meaning">Nghĩa: lời nói, câu chuyện, ngôn ngữ. Âm Hán Việt: <em>Thoại</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-话"></div><div class="writer-char-label">话</div></div></div>
+      <button class="stroke-btn" onclick="anim('话')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>电话</span> — điện thoại<br/><span>说话</span> — nói chuyện · <span>普通话</span> — tiếng phổ thông</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">讠Bộ ngôn</span> Bộ 讠(言 — lời nói) ở bên trái. Phần phải là 舌 (lưỡi) biểu âm và biểu nghĩa. Phồn thể 話 dùng bộ 言 đầy đủ.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Hình thanh</span> 言/讠(lời nói) + 舌 (lưỡi — biểu âm và nghĩa) = lời nói ra từ lưỡi. Vừa chỉ nghĩa vừa gợi âm.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>huà</strong>, thanh 4. Âm Hán Việt: <em>Thoại</em>. Từ ghép: 电话 (điện thoại), 说话 (nói), 话语 (ngôn từ), 普通话 (tiếng phổ thông).</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Phồn thể</td><td class="script">話</td><td>Bộ 言 đầy đủ</td></tr><tr><td>Giản thể</td><td class="script">话</td><td>Bộ 讠 giản hóa</td></tr></table></div>
+</div></div></section>
+
+<!-- 电话 -->
+<section class="card wide"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">电话</div>
+      <div class="title">Điện thoại</div>
+      <div class="pinyin">diànhuà</div>
+      <div class="meaning">Nghĩa: điện thoại. Âm Hán Việt: <em>Điện thoại</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap">
+        <div class="writer-single"><div id="w-电3"></div><div class="writer-char-label">电</div></div>
+        <div class="writer-single"><div id="w-话2"></div><div class="writer-char-label">话</div></div>
+      </div>
+      <button class="stroke-btn" onclick="anim('电3','话2')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>打电话</span> — gọi điện<br/><span>手机</span> — điện thoại di động · <span>电话号码</span> — số điện thoại</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><strong>电</strong>: điện (tia sét). <strong>话</strong>: lời nói (bộ 讠ngôn + lưỡi). Ghép = lời nói qua điện = điện thoại.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Từ ghép hiện đại</span> 电 (điện) + 话 (lời nói) = điện thoại. Cấu trúc dịch nghĩa từng phần từ "telephone" (tele=xa + phone=tiếng).</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>diàn</strong> thanh 4, <strong>huà</strong> thanh 4. Mẫu câu: 给我打电话 — gọi điện cho tôi; 你的电话号码是多少？— Số điện thoại của bạn là bao nhiêu?</p></div>
+  <div class="panel history"><h3>📜 Loại điện thoại</h3><table><tr><th>Từ</th><th>Nghĩa</th></tr><tr><td class="script">电话</td><td>Điện thoại (chung)</td></tr><tr><td class="script">手机</td><td>Điện thoại di động</td></tr><tr><td class="script">座机</td><td>Điện thoại bàn</td></tr></table></div>
+</div></div></section>
+
+<!-- 打电话 -->
+<section class="card wide"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">打电话</div>
+      <div class="title">Gọi điện thoại</div>
+      <div class="pinyin">dǎ diànhuà</div>
+      <div class="meaning">Nghĩa: gọi điện thoại. Âm Hán Việt: <em>Đả điện thoại</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap">
+        <div class="writer-single"><div id="w-打2"></div><div class="writer-char-label">打</div></div>
+        <div class="writer-single"><div id="w-电4"></div><div class="writer-char-label">电</div></div>
+        <div class="writer-single"><div id="w-话3"></div><div class="writer-char-label">话</div></div>
+      </div>
+      <button class="stroke-btn" onclick="anim('打2','电4','话3')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>给你打电话</span> — gọi điện cho bạn<br/><span>接电话</span> — bắt máy · <span>挂电话</span> — cúp máy</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><strong>打</strong>: bộ 扌(tay). <strong>电</strong>: điện. <strong>话</strong>: lời nói. Ba chữ ghép = dùng tay thực hiện cuộc gọi qua điện = gọi điện thoại.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Cụm động từ</span> 打 (động từ hành động) + 电话 (tân ngữ) = gọi điện. So sánh: 打球 (đánh bóng), 打车 (đi taxi).</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>dǎ</strong> thanh 3, <strong>diàn</strong> thanh 4, <strong>huà</strong> thanh 4. Mở rộng: 给我打电话 · 你在打电话吗？· 我想给你打电话。</p></div>
+  <div class="panel history"><h3>📜 Các cụm với 打</h3><table><tr><th>Cụm</th><th>Nghĩa</th></tr><tr><td class="script">打电话</td><td>Gọi điện</td></tr><tr><td class="script">打球</td><td>Đánh bóng</td></tr><tr><td class="script">打算</td><td>Dự định</td></tr><tr><td class="script">打开</td><td>Mở ra</td></tr></table></div>
+</div></div></section>
+
+<!-- 吧 -->
+<section class="card"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">吧</div>
+      <div class="title">Trợ từ đề nghị/suy đoán</div>
+      <div class="pinyin">ba</div>
+      <div class="meaning">Nghĩa: trợ từ cuối câu — đề nghị, gợi ý, hoặc suy đoán. Âm Hán Việt: <em>Ba</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-吧"></div><div class="writer-char-label">吧</div></div></div>
+      <button class="stroke-btn" onclick="anim('吧')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>我们走吧。</span> — Chúng ta đi thôi.<br/><span>你是学生吧？</span> — Bạn là sinh viên phải không?</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">口 Bộ khẩu</span> Bộ 口 (miệng) ở bên trái chỉ đây là âm thanh phát ra từ miệng. Phần phải là 巴 biểu âm (ba).</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Hình thanh</span> 口 (miệng) + 巴 (biểu âm ba) = trợ từ ngữ khí. Đây là chữ hư từ không có nghĩa thực, chỉ biểu đạt thái độ nói.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>ba</strong>, thanh nhẹ (không đánh dấu). Âm Hán Việt: <em>Ba</em>. Ba chức năng: (1) đề nghị 走吧; (2) suy đoán 是吧？; (3) đồng ý miễn cưỡng 好吧。</p></div>
+  <div class="panel history"><h3>📜 So sánh trợ từ cuối câu</h3><table><tr><th>Trợ từ</th><th>Chức năng</th></tr><tr><td class="script">吗</td><td>Hỏi yes/no</td></tr><tr><td class="script">吧</td><td>Đề nghị / suy đoán</td></tr><tr><td class="script">呢</td><td>Hỏi ngược lại</td></tr><tr><td class="script">啊</td><td>Cảm thán</td></tr></table></div>
+</div></div></section>
+
+</div>
+<footer>🌸 Bài 13 – Tài liệu học chữ Hán · Kawaii Pastel Edition · Có Bút Thuận Hanzi Writer 🌸</footer>
+</div>
+
+<script>
+const commonOpts = {
+  width: 100, height: 100, padding: 5,
+  showOutline: true, strokeAnimationSpeed: 1,
+  delayBetweenStrokes: 300,
+  strokeColor: '#8e3b91', outlineColor: '#e8c8f8', radicalColor: '#c44e7f'
+};
+
+const charMap = {
+  '喂':'喂','也':'也','学':'学','习':'习','上':'上','午':'午',
+  '睡':'睡','觉':'觉','睡2':'睡','电':'电','视':'视',
+  '喜':'喜','欢':'欢','给':'给','打':'打','话':'话','吧':'吧',
+  '电2':'电','视2':'视','喜2':'喜','欢2':'欢',
+  '电3':'电','话2':'话','打2':'打','电4':'电','话3':'话'
+};
+
+const writers = {};
+
+window.addEventListener('DOMContentLoaded', () => {
+  for (const [id, char] of Object.entries(charMap)) {
+    const el = document.getElementById('w-' + id);
+    if (el) {
+      writers[id] = HanziWriter.create('w-' + id, char, {
+        ...commonOpts, showCharacter: true
+      });
+    }
+  }
+});
+
+function anim(...ids) {
+  ids.forEach(id => { if (writers[id]) writers[id].animateCharacter(); });
+}
+</script>
+</body>
+</html>
